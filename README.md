@@ -1,6 +1,6 @@
 # grow. — Personal Wellness Dashboard
 
-This is a GitHub Pages frontend with a private, single-owner Cloudflare D1 backend. It includes daily routines, skincare and haircare checklists, shower/hygiene habits, KJV Bible reading progress, reminders, meal and water logging, recipes, weight history, and home workout tracking.
+This is a GitHub Pages frontend with a private, single-owner Cloudflare D1 backend. It includes daily routines, skincare and haircare checklists, shower/hygiene habits, a repeatable KJV Bible reading plan paced for 15–30 minutes per session, reminders, meal and water logging, recipes, weight history, and home workout tracking.
 
 ## Important architecture details
 
@@ -46,3 +46,7 @@ The `cloudflare/` folder contains the separate API Worker and database migration
 ## Local development
 
 Serve the static website over HTTPS or localhost. Browser cryptography and notifications require a secure context; `file://` is not suitable. Set a valid Worker URL in `config.js` after deploying the API.
+
+## KJV reading plan
+
+The Bible tracker follows all 1,189 chapters of the 66-book KJV in canonical order. It groups the chapters into 450 reading sessions (usually 2–3 chapters each), intended to allow about 15–30 minutes for reading and reflection. Sessions advance when marked complete, so missed days do not skip passages. After Revelation, the next session automatically returns to Genesis. Completion history and reflections are retained by date.

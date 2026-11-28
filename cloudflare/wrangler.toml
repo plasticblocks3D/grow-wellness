@@ -11,4 +11,4 @@ migrations_dir = "migrations"
 [vars]
 # Bearer-token API calls do not use cookies, so wildcard CORS is compatible.
 # For stricter control, replace * with your exact GitHub Pages origin.
-ALLOWED_ORIGINS = "*"
+ALLOWED_ORIGINS = "https://growdailyo.com,https://www.growdailyo.com,https://plasticblocks3d.github.io"

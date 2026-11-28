@@ -1,0 +1,20 @@
+growdailyo.com connection fix
+
+This update changes only three existing files:
+- index.html (a safe fallback for the Worker URL and a truthful service-connection error)
+- sw.js (cache version bump so browsers fetch the updated files)
+- cloudflare/wrangler.toml (allows growdailyo.com, www.growdailyo.com, and the former GitHub Pages origin)
+
+INSTALL
+1. Back up your current project folder.
+2. Copy index.html and sw.js from this package into the ROOT of your existing grow-wellness repository, replacing those files.
+3. Copy cloudflare/wrangler.toml into your existing cloudflare folder, replacing that file. Do not replace cloudflare/src/index.js, migrations, config.js, or your other files.
+4. Commit and push the website changes to GitHub (index.html and sw.js).
+5. In PowerShell, open your project folder, then run:
+   cd cloudflare
+   npx wrangler deploy
+   cd ..
+6. Wait for GitHub Pages and Cloudflare Worker deployment to finish. Open https://growdailyo.com and press Ctrl+F5.
+
+No D1 migration is needed. No account, password, database, or saved wellness data is changed.
+The Worker URL remains https://grow-wellness-api.grow-wellness.workers.dev.

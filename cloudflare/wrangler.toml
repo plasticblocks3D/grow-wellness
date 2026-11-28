@@ -1,0 +1,14 @@
+name = "grow-wellness-api"
+main = "src/index.js"
+compatibility_date = "2026-11-27"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "grow-wellness"
+database_id = "900ff3b6-c404-4ca7-bc1f-2b55fb47c2ec"
+migrations_dir = "migrations"
+
+[vars]
+# Bearer-token API calls do not use cookies, so wildcard CORS is compatible.
+# For stricter control, replace * with your exact GitHub Pages origin.
+ALLOWED_ORIGINS = "*"

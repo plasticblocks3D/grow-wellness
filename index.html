@@ -1,5 +1,20 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3f6f1"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>grow. | Wellness</title><script src="./config.js"></script>
 <script>
+(function () {
+  // Activate the e-ink layout only on Kindle devices, or when ?kindle=1 is used.
+  // This detector deliberately uses old JavaScript syntax for legacy Kindle browsers.
+  var ua = (navigator && navigator.userAgent) ? navigator.userAgent : '';
+  var query = (window.location && window.location.search) ? window.location.search : '';
+  var isKindle = /Kindle|KF[A-Z0-9]{3,}/i.test(ua) || /(?:\?|&)kindle=1(?:&|$)/i.test(query);
+  if (isKindle) {
+    var current = document.documentElement.className || '';
+    if ((' ' + current + ' ').indexOf(' kindle-mode ') === -1) {
+      document.documentElement.className = (current + ' kindle-mode').replace(/^\s+|\s+$/g, '');
+    }
+  }
+}());
+</script>
+<script>
   // Keep the known Worker URL available even if config.js is temporarily unavailable.
   window.GROW_API_BASE = (typeof window.GROW_API_BASE === 'string' && window.GROW_API_BASE.trim())
     ? window.GROW_API_BASE.trim().replace(/\/+$/, '')
@@ -271,6 +286,139 @@ body.loggedOut #mobile{display:none!important}
 .bible-chapter input{accent-color:var(--green);width:16px;height:16px;margin:0}
 .bible-chapter.done{background:var(--soft);color:var(--muted);text-decoration:line-through}
 @media(max-width:700px){.bible-book-list{grid-template-columns:1fr;max-height:650px}.bible-chapters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+/* Kindle-only e-ink layout. This block is activated only by Kindle device detection
+   or the explicit ?kindle=1 query flag. Other device layouts are unchanged. */
+html.kindle-mode,
+html.kindle-mode[data-theme="dark"] {
+  color-scheme:light;
+  --bg:#fff;--surface:#fff;--surface-soft:#f3f3f3;--ink:#000;
+  --muted:#292929;--green:#111;--green-2:#111;--green-soft:#e6e6e6;
+  --line:#666;--gold:#222;--gold-soft:#f1f1f1;--danger:#000;
+  --shadow:none;--shadow-hover:none;--radius:4px;--radius-sm:3px;
+  scroll-behavior:auto;
+}
+html.kindle-mode body,
+html.kindle-mode[data-theme="dark"] body {
+  background:#fff!important;color:#000!important;
+  font-family:Arial,Helvetica,sans-serif!important;font-size:17px!important;
+  line-height:1.6!important;-webkit-font-smoothing:initial!important;
+}
+html.kindle-mode .layout {display:block!important;min-height:0!important}
+html.kindle-mode aside {
+  display:block!important;position:static!important;top:auto!important;height:auto!important;
+  padding:13px 12px!important;background:#fff!important;border:0!important;
+  border-bottom:2px solid #111!important;z-index:auto!important;
+}
+html.kindle-mode .logo {font-size:26px!important;letter-spacing:0!important;padding:0 0 10px!important;color:#000!important}
+html.kindle-mode .logo span,
+html.kindle-mode .auth-brand span {color:#000!important}
+html.kindle-mode nav#nav {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;
+}
+html.kindle-mode nav#nav button {
+  display:block!important;min-height:46px!important;padding:10px 9px!important;
+  border:1px solid #444!important;border-radius:4px!important;background:#fff!important;
+  color:#000!important;text-align:center!important;font-size:15px!important;
+  font-weight:700!important;white-space:normal!important;transition:none!important;
+}
+html.kindle-mode nav#nav button.active {background:#dedede!important;border:2px solid #000!important;color:#000!important}
+html.kindle-mode aside>.muted {display:none!important}
+html.kindle-mode .mobile,
+html.kindle-mode #mobileMoreMenu {display:none!important}
+html.kindle-mode main {width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:16px 12px 30px!important}
+html.kindle-mode header {display:block!important;margin:0 0 16px!important}
+html.kindle-mode .date {display:inline-block!important;margin-top:10px!important;padding:6px 10px!important;border:1px solid #555!important;border-radius:4px!important;background:#fff!important;color:#000!important;box-shadow:none!important}
+html.kindle-mode h1 {font-size:27px!important;letter-spacing:0!important;line-height:1.25!important;color:#000!important}
+html.kindle-mode h2 {font-size:21px!important;letter-spacing:0!important;line-height:1.35!important;color:#000!important}
+html.kindle-mode h3 {font-size:18px!important;letter-spacing:0!important;color:#000!important}
+html.kindle-mode .eyebrow {font-size:12px!important;letter-spacing:.5px!important;color:#222!important}
+html.kindle-mode .muted,
+html.kindle-mode .label,
+html.kindle-mode .foot {color:#292929!important;font-size:14px!important}
+html.kindle-mode .grid,
+html.kindle-mode .stats,
+html.kindle-mode .two,
+html.kindle-mode .three,
+html.kindle-mode .fieldrow {display:block!important;grid-template-columns:1fr!important}
+html.kindle-mode .card,
+html.kindle-mode .recipe,
+html.kindle-mode .bible-reading,
+html.kindle-mode .notice {
+  background:#fff!important;color:#000!important;border:1px solid #555!important;
+  border-radius:4px!important;box-shadow:none!important;transition:none!important;
+}
+html.kindle-mode .card {padding:14px!important;margin:0 0 12px!important}
+html.kindle-mode .recipe {padding:12px!important;margin:0 0 10px!important}
+html.kindle-mode .notice {background:#f2f2f2!important;color:#000!important;padding:12px!important;font-size:15px!important}
+html.kindle-mode .bible-reading {padding:14px!important;background:#f4f4f4!important}
+html.kindle-mode .progress {height:12px!important;background:#ddd!important;border:1px solid #555!important;border-radius:2px!important;box-shadow:none!important}
+html.kindle-mode .progress i {background:#111!important;border-radius:0!important;transition:none!important}
+html.kindle-mode .check,
+html.kindle-mode .item,
+html.kindle-mode .reading-day,
+html.kindle-mode .bible-book {background:#fff!important;color:#000!important;border-color:#666!important;box-shadow:none!important}
+html.kindle-mode .check {padding:12px!important;border-radius:3px!important}
+html.kindle-mode .check input,
+html.kindle-mode .bible-chapter input {width:23px!important;height:23px!important;min-width:23px!important;accent-color:#000!important}
+html.kindle-mode .check strong,
+html.kindle-mode .item b {font-size:16px!important;color:#000!important}
+html.kindle-mode .check small,
+html.kindle-mode .item small {font-size:14px!important;color:#222!important}
+html.kindle-mode .btn,
+html.kindle-mode button.btn {
+  min-height:46px!important;padding:10px 14px!important;border:1px solid #111!important;
+  border-radius:4px!important;background:#fff!important;color:#000!important;
+  box-shadow:none!important;font-size:15px!important;font-weight:700!important;
+  transition:none!important;transform:none!important;
+}
+html.kindle-mode .btn.primary,
+html.kindle-mode button.btn.primary {background:#111!important;color:#fff!important;border-color:#111!important}
+html.kindle-mode input:not([type=checkbox]),
+html.kindle-mode textarea,
+html.kindle-mode select {
+  min-height:46px!important;padding:10px!important;border:1px solid #333!important;
+  border-radius:3px!important;background:#fff!important;color:#000!important;
+  font-family:Arial,Helvetica,sans-serif!important;font-size:16px!important;
+  box-shadow:none!important;transition:none!important;color-scheme:light!important;
+}
+html.kindle-mode textarea {min-height:120px!important}
+html.kindle-mode .field {margin:12px 0!important}
+html.kindle-mode .field label,
+html.kindle-mode .auth-form label {font-size:15px!important;color:#111!important}
+html.kindle-mode .bible-book-list {display:block!important;max-height:none!important;overflow:visible!important;padding:0!important}
+html.kindle-mode .bible-book {margin:0 0 8px!important;border-radius:3px!important;overflow:visible!important}
+html.kindle-mode .bible-book summary {padding:13px!important;font-size:16px!important;color:#000!important}
+html.kindle-mode .bible-book summary small {font-size:14px!important;color:#222!important}
+html.kindle-mode .bible-chapters {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;padding:8px!important}
+html.kindle-mode .bible-chapter {min-height:43px!important;padding:7px!important;gap:6px!important;border:1px solid #555!important;border-radius:3px!important;color:#000!important;font-size:16px!important}
+html.kindle-mode .bible-chapter.done {background:#e6e6e6!important;color:#000!important}
+html.kindle-mode .reading-ref {font-size:23px!important;letter-spacing:0!important;color:#000!important}
+html.kindle-mode .reading-day {display:block!important;padding:11px 2px!important;font-size:15px!important}
+html.kindle-mode .reading-day strong {display:block!important;margin:5px 0!important;font-size:16px!important}
+html.kindle-mode .reminder-row {display:block!important;padding:12px 0!important}
+html.kindle-mode .reminder-row label {display:block!important;font-size:15px!important;color:#000!important}
+html.kindle-mode .reminder-row small {font-size:13px!important;color:#222!important}
+html.kindle-mode .reminder-row input[type=time] {width:100%!important;margin-top:8px!important}
+html.kindle-mode table {display:block!important;width:100%!important;overflow-x:auto!important;border-collapse:collapse!important;font-size:14px!important}
+html.kindle-mode td,
+html.kindle-mode th {padding:9px 6px!important;border-bottom:1px solid #777!important;background:#fff!important;color:#000!important;white-space:normal!important}
+html.kindle-mode .auth-page,
+html.kindle-mode[data-theme="dark"] .auth-page {position:static!important;min-height:100vh!important;padding:12px!important;background:#fff!important}
+html.kindle-mode .auth-card,
+html.kindle-mode[data-theme="dark"] .auth-card {width:100%!important;max-width:none!important;padding:16px!important;border:1px solid #333!important;border-radius:4px!important;background:#fff!important;color:#000!important;box-shadow:none!important}
+html.kindle-mode .auth-card h1,
+html.kindle-mode .auth-card p {color:#000!important}
+html.kindle-mode .auth-info,
+html.kindle-mode .auth-error {background:#eee!important;color:#000!important;border:1px solid #555!important}
+html.kindle-mode .page {animation:none!important}
+html.kindle-mode *,
+html.kindle-mode *:before,
+html.kindle-mode *:after {animation:none!important;transition:none!important;scroll-behavior:auto!important;box-shadow:none!important;text-shadow:none!important}
+html.kindle-mode .card:hover,
+html.kindle-mode .btn:hover {transform:none!important;box-shadow:none!important}
+
 </style></head><body class="loggedOut">
 <div class="auth-page" id="authGate"><div class="auth-card">
   <div class="auth-brand">✳ <span>grow.</span></div>
@@ -301,7 +449,7 @@ body.loggedOut #mobile{display:none!important}
 <div class="grid two"><div class="card"><div class="row"><h2>Today's checklist</h2><span class="muted" id="checkCount">0 / 0</span></div><div class="progress"><i id="habitBar"></i></div><div class="checklist" id="todayChecks"></div><p><button class="btn" onclick="go('routines')">Open all routines</button></p></div><div class="card"><h2>Today's focus</h2><div class="item">🥣 <b>Eat consistently</b><small>3 meals and 2 snacks is a useful structure.</small></div><div class="item">💧 <b>Hydrate</b><small>Drink regularly; adjust for thirst and activity.</small></div><div class="item">💪 <b>Build strength</b><small>Beginner home workout on planned days.</small></div><div class="item">🌙 <b>Recover</b><small>Aim for 8–9 hours of sleep.</small></div><div class="notice" style="margin-top:12px">Your calorie target is an estimate, not a medical prescription.</div></div></div>
 <div class="section" style="margin-top:17px"><h2>Quick log</h2><div class="grid three"><div class="card"><b>Weight</b><div class="field"><input id="quickWeight" type="number" step=".1" placeholder="125 lb"></div><button class="btn primary" onclick="weightAdd('quickWeight')">Save weight</button></div><div class="card"><b>Food</b><div class="field"><input id="quickCal" type="number" placeholder="Calories"></div><div class="field"><input id="quickPro" type="number" placeholder="Protein grams"></div><button class="btn primary" onclick="quickFood()">Add food</button></div><div class="card"><b>Water</b><div class="field"><input id="quickWater" type="number" step="0.1" min="0.1" placeholder="e.g. 16 oz"></div><button class="btn primary" onclick="waterAdd('quickWater')">Add water</button></div></div></div></section>
 <section class="page" id="routines"><div class="notice">Personalized starter routines based on what you've told me. Edit or remove habits to match your actual products and preferences. Missed habits are not failures.</div><div class="grid two"><div class="card"><h2>☀️ Morning — daily</h2><div class="checklist" id="morning"></div></div><div class="card"><h2>🌙 Evening — daily</h2><div class="checklist" id="evening"></div></div><div class="card"><h2>🚿 Hair & shower — as needed</h2><div class="checklist" id="hair"></div></div><div class="card"><h2>🏋️ Home strength — 3 days/week</h2><div class="checklist" id="workout"></div></div></div><div class="card" style="margin-top:14px"><h2>Add a personal habit</h2><div class="fieldrow"><div class="field"><label>Routine</label><select id="newGroup"><option value="morning">Morning</option><option value="evening">Evening</option><option value="hair">Hair & shower</option><option value="workout">Home strength</option></select></div><div class="field"><label>Habit</label><input id="newHabit" placeholder="e.g. Take a walk"></div></div><button class="btn primary" onclick="addHabit()">Add habit</button></div></section>
-<section class="page" id="food"><div class="card" style="margin-bottom:16px"><h2>Daily nutrition goals</h2><p class="muted">Adjust your calorie and protein targets whenever your needs change.</p><div class="fieldrow"><div class="field"><label for="foodCalGoal">Calories per day (kcal)</label><input id="foodCalGoal" type="number" min="1" step="50" value="2300"></div><div class="field"><label for="foodProteinGoal">Protein per day (g)</label><input id="foodProteinGoal" type="number" min="1" step="5" value="100"></div></div><button class="btn primary" onclick="saveNutritionGoals()">Save nutrition goals</button></div><div class="grid stats"><div class="card"><div class="label">Calories</div><div class="value" id="foodCal">0</div><div class="progress"><i id="calBar"></i></div><div class="foot" id="calPct">0% of target</div></div><div class="card"><div class="label">Protein</div><div class="value" id="foodPro">0 g</div><div class="progress"><i id="proBar"></i></div><div class="foot" id="foodProteinTarget">Daily target 100 g</div></div><div class="card"><div class="label">Water</div><div class="value" id="foodWater">0 L</div><div class="foot">Fluid log</div></div><div class="card"><div class="label">Food entries</div><div class="value" id="foodCount">0</div><div class="foot">Today</div></div></div><div class="grid two"><div class="card"><h2>Log a meal or snack</h2><div class="field"><label>Food</label><input id="foodName" placeholder="Chicken and rice"></div><div class="fieldrow"><div class="field"><label>Calories</label><input id="foodCalories" type="number" placeholder="550"></div><div class="field"><label>Protein (g)</label><input id="foodProtein" type="number" placeholder="35"></div></div><button class="btn primary" onclick="foodAdd()">Save food</button><div id="foodLog"></div></div><div class="card"><h2>Water tracker</h2><p class="muted">Log drinks in US fluid ounces. Your starting goal is 64 oz per day; adjust it to your needs, activity, and clinician’s advice. Drink throughout the day rather than forcing large amounts.</p><div class="field"><label>Amount to add (fl oz)</label><input id="waterAmount" type="number" value="8" min="0.1" step="0.1" placeholder="e.g. 16"></div><button class="btn primary" onclick="waterAdd('waterAmount')">Add water</button><div class="field" style="margin-top:14px"><label>Daily goal (fl oz)</label><input id="waterGoal" type="number" min="1" step="1" value="64" onchange="saveWaterGoal()"></div><div class="progress"><i id="waterBar"></i></div><p id="waterTotal">0 oz of 64 oz today</p><div class="divider" style="margin:14px 0;border-top:1px solid var(--line)"></div><h3>Correct today’s total</h3><p class="muted">Set the exact amount you have actually consumed today. Use this to fix accidental entries or leftover amounts.</p><div class="field"><label>Actual total today (fl oz)</label><input id="waterCorrection" type="number" min="0" step="0.1" placeholder="e.g. 24"></div><button class="btn" onclick="setWaterTotal()">Update today’s total</button></div></div></section>
+<section class="page" id="food"><div class="grid stats"><div class="card"><div class="label">Calories</div><div class="value" id="foodCal">0</div><div class="progress"><i id="calBar"></i></div><div class="foot" id="calPct">0% of target</div></div><div class="card"><div class="label">Protein</div><div class="value" id="foodPro">0 g</div><div class="progress"><i id="proBar"></i></div><div class="foot" id="foodProteinTarget">Daily target 100 g</div></div><div class="card"><div class="label">Water</div><div class="value" id="foodWater">0 L</div><div class="foot">Fluid log</div></div><div class="card"><div class="label">Food entries</div><div class="value" id="foodCount">0</div><div class="foot">Today</div></div></div><div class="grid two"><div class="card"><h2>Log a meal or snack</h2><div class="field"><label>Food</label><input id="foodName" placeholder="Chicken and rice"></div><div class="fieldrow"><div class="field"><label>Calories</label><input id="foodCalories" type="number" placeholder="550"></div><div class="field"><label>Protein (g)</label><input id="foodProtein" type="number" placeholder="35"></div></div><button class="btn primary" onclick="foodAdd()">Save food</button><div id="foodLog"></div></div><div class="card"><h2>Water tracker</h2><p class="muted">Log drinks in US fluid ounces. Your starting goal is 64 oz per day; adjust it to your needs, activity, and clinician’s advice. Drink throughout the day rather than forcing large amounts.</p><div class="field"><label>Amount to add (fl oz)</label><input id="waterAmount" type="number" value="8" min="0.1" step="0.1" placeholder="e.g. 16"></div><button class="btn primary" onclick="waterAdd('waterAmount')">Add water</button><div class="field" style="margin-top:14px"><label>Daily goal (fl oz)</label><input id="waterGoal" type="number" min="1" step="1" value="64" onchange="saveWaterGoal()"></div><div class="progress"><i id="waterBar"></i></div><p id="waterTotal">0 oz of 64 oz today</p><div class="divider" style="margin:14px 0;border-top:1px solid var(--line)"></div><h3>Correct today’s total</h3><p class="muted">Set the exact amount you have actually consumed today. Use this to fix accidental entries or leftover amounts.</p><div class="field"><label>Actual total today (fl oz)</label><input id="waterCorrection" type="number" min="0" step="0.1" placeholder="e.g. 24"></div><button class="btn" onclick="setWaterTotal()">Update today’s total</button></div></div></section>
 <section class="page" id="recipes"><h2>Affordable recipe book</h2><p class="muted">Repeat ingredients to keep shopping simple and inexpensive.</p><div class="grid three" id="recipeList"></div><div class="card" style="margin-top:15px"><h2>Add your own recipe</h2><div class="field"><label>Name</label><input id="recipeName" placeholder="Favorite meal"></div><div class="field"><label>Ingredients and amounts</label><textarea id="recipeIngredients" rows="3"></textarea></div><div class="field"><label>Instructions</label><textarea id="recipeSteps" rows="3"></textarea></div><button class="btn primary" onclick="recipeAdd()">Save recipe</button></div></section>
 
 <section class="page" id="bible"><div class="notice">A relaxed King James Version reading plan designed around 15–30 minutes a day. Each session covers about 2–3 chapters in canonical order, with room to read slowly, reread, pray, and reflect. If you miss a day, your current reading stays here until you complete it—no chapters are skipped. After Revelation, the plan automatically begins again at Genesis.</div>
@@ -354,7 +502,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMobileM
 function allHabits(){return Object.entries(d.routines).flatMap(([g,a])=>a.map((x,i)=>({id:g+'_'+i,g,i,name:x[0],desc:x[1]})))}function check(h){let yes=!!log().checks[h.id];return `<label class="check ${yes?'done':''}"><input type="checkbox" ${yes?'checked':''} onchange="toggle('${h.id}',this.checked)"><span><strong>${esc(h.name)}</strong><small>${esc(h.desc)}</small></span></label>`}function toggle(id,v){log().checks[id]=v;if(id==='morning_0')setBibleCompletion(v);save()}
 function renderRoutines(){for(let g of ['morning','evening','hair','workout'])document.getElementById(g).innerHTML=d.routines[g].map((x,i)=>check({id:g+'_'+i,name:x[0],desc:x[1]})).join('');let a=allHabits(),n=a.filter(x=>log().checks[x.id]).length;document.getElementById('todayChecks').innerHTML=a.slice(0,8).map(check).join('');document.getElementById('checkCount').textContent=n+' / '+a.length;document.getElementById('habitBar').style.width=(n/(a.length||1)*100)+'%';document.getElementById('habitStat').textContent=Math.round(n/(a.length||1)*100)+'%';document.getElementById('habitFoot').textContent=n+' of '+a.length+' completed'}
 function addHabit(){let g=document.getElementById('newGroup').value,n=document.getElementById('newHabit').value.trim();if(!n)return alert('Enter a habit name.');d.routines[g].push([n,'Custom habit']);document.getElementById('newHabit').value='';save()}
-function totals(){let x=log();return {cal:x.foods.reduce((a,b)=>a+b.cal,0),pro:x.foods.reduce((a,b)=>a+b.pro,0),water:x.water}}function saveNutritionGoals(){let cal=Number(document.getElementById('foodCalGoal').value),protein=Number(document.getElementById('foodProteinGoal').value);if(!Number.isFinite(cal)||cal<1||!Number.isFinite(protein)||protein<1){alert('Please enter calorie and protein goals greater than zero.');return}d.settings.cal=Math.round(cal);d.settings.protein=Math.round(protein);save();renderFood();alert('Nutrition goals saved!')}function renderFood(){let t=totals(),s=d.settings;document.getElementById('foodCalGoal').value=s.cal;document.getElementById('foodProteinGoal').value=s.protein;document.getElementById('foodProteinTarget').textContent='Daily target '+s.protein+' g';document.getElementById('homeProteinTarget').textContent='Target '+s.protein+' g';for(let id of ['calStat','foodCal'])document.getElementById(id).textContent=t.cal.toLocaleString();document.getElementById('proStat').textContent=t.pro+' g';document.getElementById('foodPro').textContent=t.pro+' g';document.getElementById('foodWater').textContent=(t.water/29.5735).toFixed(1)+' oz';document.getElementById('foodCount').textContent=log().foods.length;document.getElementById('calFoot').textContent='Target '+s.cal.toLocaleString()+' kcal';document.getElementById('calBar').style.width=Math.min(100,t.cal/s.cal*100)+'%';document.getElementById('proBar').style.width=Math.min(100,t.pro/s.protein*100)+'%';document.getElementById('calPct').textContent=Math.round(t.cal/s.cal*100)+'% of target';let oz=t.water/29.5735,goal=Number(s.waterGoalOz)||64;document.getElementById('waterGoal').value=goal;document.getElementById('waterBar').style.width=Math.min(100,oz/goal*100)+'%';document.getElementById('waterTotal').textContent=oz.toFixed(1)+' oz of '+goal+' oz today';let correction=document.getElementById('waterCorrection');if(correction&&document.activeElement!==correction)correction.value=oz.toFixed(1);document.getElementById('foodLog').innerHTML=log().foods.map((f,i)=>`<div class="item"><b>${esc(f.name)}</b><small>${f.cal} kcal • ${f.pro} g protein <button class="btn" onclick="foodRemove(${i})">Remove</button></small></div>`).join('')}
+function totals(){let x=log();return {cal:x.foods.reduce((a,b)=>a+b.cal,0),pro:x.foods.reduce((a,b)=>a+b.pro,0),water:x.water}}function renderFood(){let t=totals(),s=d.settings;document.getElementById('foodProteinTarget').textContent='Daily target '+s.protein+' g';document.getElementById('homeProteinTarget').textContent='Target '+s.protein+' g';for(let id of ['calStat','foodCal'])document.getElementById(id).textContent=t.cal.toLocaleString();document.getElementById('proStat').textContent=t.pro+' g';document.getElementById('foodPro').textContent=t.pro+' g';document.getElementById('foodWater').textContent=(t.water/29.5735).toFixed(1)+' oz';document.getElementById('foodCount').textContent=log().foods.length;document.getElementById('calFoot').textContent='Target '+s.cal.toLocaleString()+' kcal';document.getElementById('calBar').style.width=Math.min(100,t.cal/s.cal*100)+'%';document.getElementById('proBar').style.width=Math.min(100,t.pro/s.protein*100)+'%';document.getElementById('calPct').textContent=Math.round(t.cal/s.cal*100)+'% of target';let oz=t.water/29.5735,goal=Number(s.waterGoalOz)||64;document.getElementById('waterGoal').value=goal;document.getElementById('waterBar').style.width=Math.min(100,oz/goal*100)+'%';document.getElementById('waterTotal').textContent=oz.toFixed(1)+' oz of '+goal+' oz today';let correction=document.getElementById('waterCorrection');if(correction&&document.activeElement!==correction)correction.value=oz.toFixed(1);document.getElementById('foodLog').innerHTML=log().foods.map((f,i)=>`<div class="item"><b>${esc(f.name)}</b><small>${f.cal} kcal • ${f.pro} g protein <button class="btn" onclick="foodRemove(${i})">Remove</button></small></div>`).join('')}
 function foodAdd(){let n=document.getElementById('foodName').value.trim(),c=+document.getElementById('foodCalories').value,p=+document.getElementById('foodProtein').value;if(!n||c<0||p<0)return alert('Enter a food name, calories and protein.');log().foods.push({name:n,cal:c,pro:p});['foodName','foodCalories','foodProtein'].forEach(x=>document.getElementById(x).value='');save()}function quickFood(){let c=+document.getElementById('quickCal').value,p=+document.getElementById('quickPro').value;if(c<=0)return alert('Enter calories.');log().foods.push({name:'Quick food entry',cal:c,pro:p||0});document.getElementById('quickCal').value='';document.getElementById('quickPro').value='';save()}function foodRemove(i){log().foods.splice(i,1);save()}function waterAdd(id){let oz=Number(document.getElementById(id).value);if(!Number.isFinite(oz)||oz<=0)return alert('Enter an amount greater than zero in fluid ounces.');log().water+=oz*29.5735;document.getElementById(id).value='';save()}function saveWaterGoal(){let n=Number(document.getElementById('waterGoal').value);if(!Number.isFinite(n)||n<=0)return alert('Enter a daily goal greater than zero.');d.settings.waterGoalOz=n;save()}function setWaterTotal(){let oz=Number(document.getElementById('waterCorrection').value);if(!Number.isFinite(oz)||oz<0)return alert('Enter zero or a positive amount in fluid ounces.');log().water=oz*29.5735;save();alert('Today’s water total has been corrected to '+oz.toFixed(1)+' oz.')}
 function weightAdd(id){let w=+document.getElementById(id).value,dt=document.getElementById('weightDate')?.value||today();if(w<=0)return alert('Enter a valid weight.');d.weights.push({date:dt,w});d.weights.sort((a,b)=>a.date.localeCompare(b.date));document.getElementById(id).value='';save()}function exerciseAdd(){let n=document.getElementById('exercise').value.trim(),s=+document.getElementById('sets').value,r=+document.getElementById('reps').value;if(!n||s<1||r<1)return alert('Enter exercise, sets and reps.');d.exercises.push({n,s,r,date:today()});['exercise','sets','reps'].forEach(x=>document.getElementById(x).value='');save()}
 function recipeAdd(){let n=document.getElementById('recipeName').value.trim(),i=document.getElementById('recipeIngredients').value.trim(),s=document.getElementById('recipeSteps').value.trim();if(!n||!i||!s)return alert('Fill in all recipe fields.');d.recipes.push([n,'My recipe',i,s]);['recipeName','recipeIngredients','recipeSteps'].forEach(x=>document.getElementById(x).value='');save()}function renderRecipes(){document.getElementById('recipeList').innerHTML=d.recipes.map((r,i)=>`<article class="recipe"><h3>${esc(r[0])}</h3><div class="muted">${esc(r[1])}</div><details><summary>Ingredients & method</summary><p><b>Ingredients</b><br>${esc(r[2])}</p><p><b>Instructions</b><br>${esc(r[3])}</p></details>${i>=defaults.recipes.length?`<button class="btn" onclick="recipeDelete(${i})">Delete</button>`:''}</article>`).join('')}function recipeDelete(i){d.recipes.splice(i,1);save()}

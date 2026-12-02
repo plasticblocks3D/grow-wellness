@@ -123,7 +123,7 @@ th{color:var(--muted);font-weight:700;background:var(--surface-soft)}
 #chart{min-width:0;overflow:hidden}
 .auth-page{position:fixed;inset:0;z-index:20;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 12% 8%,#e6eee3 0,transparent 34%),radial-gradient(ellipse at 92% 88%,#edf1e7 0,transparent 32%),var(--bg)}
 .auth-card{width:min(100%,460px);background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:25px;padding:32px;box-shadow:0 20px 65px rgba(38,61,43,.10)}
-.auth-brand{font-size:29px;font-weight:850;letter-spacing:-1.5px;margin-bottom:3px}
+.auth-brand{display:flex;align-items:center;gap:10px;font-size:29px;font-weight:850;letter-spacing:-1.5px;margin-bottom:3px}.auth-brand img{width:38px;height:38px;display:block;border-radius:10px;filter:drop-shadow(0 3px 8px rgba(80,130,90,.18))}.auth-brand span{color:var(--green)}
 .auth-card h1{font-size:25px;margin:17px 0 7px}
 .auth-card p{color:var(--muted);font-size:13px}
 .auth-form{display:grid;gap:13px;margin-top:20px}
@@ -470,9 +470,33 @@ html.kindle-mode *:after {animation:none!important;transition:none!important;scr
 html.kindle-mode .card:hover,
 html.kindle-mode .btn:hover {transform:none!important;box-shadow:none!important}
 
+
+/* GrowDailyO branded startup screen */
+.boot-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0d1912;color:#edf5ec;opacity:1;visibility:visible;transition:opacity .32s ease,visibility .32s ease}
+.boot-splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.boot-splash-inner{display:grid;justify-items:center;gap:18px;padding:28px;text-align:center}
+.boot-brand{display:flex;align-items:center;gap:13px;font-size:clamp(34px,5vw,46px);font-weight:800;letter-spacing:-2.4px;line-height:1;color:#eaf2e9}
+.boot-brand-word{color:#9bc6a2}
+.boot-clover{width:58px;height:58px;filter:drop-shadow(0 5px 18px rgba(134,190,145,.18));animation:cloverBreathe 2.1s ease-in-out infinite}
+.boot-caption{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#8da494;font-weight:650}
+.boot-loader{width:116px;height:3px;border-radius:10px;background:rgba(181,211,185,.15);overflow:hidden;margin-top:3px}
+.boot-loader:after{content:"";display:block;width:38%;height:100%;border-radius:10px;background:#9bc6a2;animation:bootProgress 1.35s ease-in-out infinite}
+@keyframes cloverBreathe{0%,100%{transform:scale(.96) rotate(-5deg);opacity:.86}50%{transform:scale(1.04) rotate(5deg);opacity:1}}
+@keyframes bootProgress{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+@media(prefers-reduced-motion:reduce){.boot-clover,.boot-loader:after{animation:none}.boot-splash{transition:none}}
 </style></head><body class="loggedOut">
+<div class="boot-splash" id="bootSplash" role="status" aria-live="polite" aria-label="Loading GrowDailyO">
+  <div class="boot-splash-inner">
+    <div class="boot-brand">
+<img class="boot-clover" src="./icon.svg" alt="" aria-hidden="true">
+      <span class="boot-brand-word">grow.</span>
+    </div>
+    <div class="boot-caption">A little progress, every day</div>
+    <div class="boot-loader" aria-hidden="true"></div>
+  </div>
+</div>
 <div class="auth-page" id="authGate"><div class="auth-card">
-  <div class="auth-brand">✳ <span>grow.</span></div>
+  <div class="auth-brand"><img src="./icon.svg" alt="" aria-hidden="true"><span>grow.</span></div>
   <div class="eyebrow">YOUR PRIVATE WELLNESS SPACE</div>
   <h1 id="authTitle">Connecting securely…</h1>
   <p id="authIntro">Checking your private account.</p>
@@ -743,8 +767,9 @@ function unb64u(text){let s=text.replace(/-/g,'+').replace(/_/g,'/');s+='='.repe
 async function deriveVerifier(password,saltText){let key=await crypto.subtle.importKey('raw',encoder.encode(password),'PBKDF2',false,['deriveBits']);let salt=unb64u(saltText);let bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},key,256);return new Uint8Array(bits)}
 async function createProof(verifier,nonceText){let key=await crypto.subtle.importKey('raw',verifier,{name:'HMAC',hash:'SHA-256'},false,['sign']);return b64u(new Uint8Array(await crypto.subtle.sign('HMAC',key,unb64u(nonceText))))}
 async function api(path,options={}){let headers=new Headers(options.headers||{});if(authToken)headers.set('Authorization','Bearer '+authToken);if(options.body&&!headers.has('Content-Type'))headers.set('Content-Type','application/json');let res=await fetch(API_BASE+path,{...options,headers,cache:'no-store'});let body={};try{body=await res.json()}catch(e){}if(!res.ok){let err=new Error(body.error||'The server request failed.');err.status=res.status;throw err}return body}
-function authView(mode,title,intro,error=''){document.body.classList.add('loggedOut');document.getElementById('authTitle').textContent=title;document.getElementById('authIntro').textContent=intro;document.getElementById('loginForm').classList.toggle('auth-hidden',mode!=='login');document.getElementById('setupForm').classList.toggle('auth-hidden',mode!=='setup');document.getElementById('authConfigHelp').classList.toggle('auth-hidden',mode!=='config');document.getElementById('authError').style.display=error?'block':'none';document.getElementById('authError').textContent=error;document.getElementById('authGate').style.display='grid';document.getElementById('appShell').style.display='none'}
-function showApp(){document.body.classList.remove('loggedOut');document.getElementById('authGate').style.display='none';document.getElementById('appShell').style.display='';cloudReady=true;render();document.getElementById('cloudSyncStatus').textContent='Connected • cloud sync on'}
+function hideBootSplash(){let splash=document.getElementById('bootSplash');if(!splash)return;splash.classList.add('is-hidden');setTimeout(()=>{if(splash.parentNode)splash.parentNode.removeChild(splash)},360)}
+function authView(mode,title,intro,error=''){hideBootSplash();document.body.classList.add('loggedOut');document.getElementById('authTitle').textContent=title;document.getElementById('authIntro').textContent=intro;document.getElementById('loginForm').classList.toggle('auth-hidden',mode!=='login');document.getElementById('setupForm').classList.toggle('auth-hidden',mode!=='setup');document.getElementById('authConfigHelp').classList.toggle('auth-hidden',mode!=='config');document.getElementById('authError').style.display=error?'block':'none';document.getElementById('authError').textContent=error;document.getElementById('authGate').style.display='grid';document.getElementById('appShell').style.display='none'}
+function showApp(){hideBootSplash();document.body.classList.remove('loggedOut');document.getElementById('authGate').style.display='none';document.getElementById('appShell').style.display='';cloudReady=true;render();document.getElementById('cloudSyncStatus').textContent='Connected • cloud sync on'}
 function setAuthError(message){document.getElementById('authError').style.display='block';document.getElementById('authError').textContent=message}
 async function finishLogin(username,password){let ch=await api('/api/challenge',{method:'POST',body:JSON.stringify({username})});let verifier=await deriveVerifier(password,ch.salt);let proof=await createProof(verifier,ch.nonce);let result=await api('/api/verify',{method:'POST',body:JSON.stringify({challengeId:ch.challengeId,proof})});authToken=result.token;localStorage.setItem(AUTH_KEY,authToken);let payload=await api('/api/data');if(payload.data){d=normalizeData(payload.data);persistLocal()}else{d=load();await api('/api/data',{method:'PUT',body:JSON.stringify({data:d})})}showApp()}
 async function initAuth(){if(!API_BASE){authView('config','Connect your private database','Before logging in, add your deployed Cloudflare Worker URL to config.js.');return}try{let status=await fetch(API_BASE+'/api/status',{cache:'no-store'});if(!status.ok)throw new Error('Could not reach the account service.');let info=await status.json();if(!info.configured){authView('setup','Create your private account','This one-time setup creates the only account allowed to use this site. You will need the SETUP_KEY secret from your Cloudflare Worker.');return}if(authToken){try{let payload=await api('/api/data');if(payload.data){d=normalizeData(payload.data);persistLocal()}else{await api('/api/data',{method:'PUT',body:JSON.stringify({data:d})})}showApp();return}catch(e){localStorage.removeItem(AUTH_KEY);authToken=''}}authView('login','Welcome back','Log in to access your private wellness records.')}catch(e){authView('unavailable','Account service unavailable','The website has a Worker address configured, but it could not complete the connection to your private account service.');setAuthError((e&&e.message)?e.message:'Unknown connection error. Check the Worker deployment and its allowed website origins.')}}

@@ -1,27 +1,33 @@
-# GrowDaily upgrade guide
+# GrowDailyO upgrade guide
 
 ## What's included
 
 - A Daily Inspiration feature on the dashboard plus a browsable library page. The first release contains **100 starter entries** (25 Scripture, 25 original wisdom reflections, 25 sourced discovery facts, and 25 daily challenges). The rotation remembers the queue and does not repeat entries until the current collection is exhausted. Favorites, history, and reflections sync with the existing private account.
 - Piano Academy with 16 sequential lessons, a clickable note explorer, a timer, manual practice-minute logging, a daily check-off, session history, and a 100-hour goal. Practice time and lesson completion are separate measures. Missing a day does not advance the lesson.
 - Fitness Academy with Monday push/shoulders/core, Wednesday pull/biceps/core, and Friday legs/glutes/core sessions. It supports the pull-up bar, dumbbells, bodyweight, and optional treadmill warm-ups/walks. It records exercise completion, optional weight/reps, and workout history.
-- Updated mobile navigation and the PWA cache for the new content file.
+- The home screen now starts with eight bubble-style navigation cards.
+- Updated mobile navigation and PWA caching.
+- An offline piano pack with 88 local MP3 notes (A0–C8), plus a button to cache all notes on the current device.
 
 ## Install into the existing GitHub repository
 
-1. **Back up first.** In GrowDaily, open Settings → Export backup (JSON). Also make a copy of the current repository folder.
+1. **Back up first.** In GrowDailyO, open Settings → Export backup (JSON). Also make a copy of the current repository folder.
 2. Download and extract this upgrade ZIP. Open the `grow-wellness` folder inside it.
-3. Copy the contents of that folder into the root of your existing GitHub repository. Allow `index.html`, `sw.js`, and `README.md` to be replaced. Make sure the new `inspiration-data.js` file is uploaded beside `index.html`.
+3. Copy the contents of that folder into the root of your existing GitHub repository. Allow `index.html`, `sw.js`, and `README.md` to be replaced. Make sure `inspiration-data.js` and the entire `sounds/piano/` folder are uploaded beside `index.html`. Keep the root `CNAME` file containing `growdailyo.com`.
 4. Keep your existing `.git` folder. Do not replace it with anything from the ZIP (the ZIP intentionally excludes `.git`).
 5. Check `config.js` before uploading. Preserve the Worker URL that your current working website uses. This upgrade does not need a new Worker URL.
 6. Commit and push the updated files to GitHub. GitHub Pages will publish the new version.
-7. Open GrowDaily and sign in. If an old page is still cached, hard-refresh with `Ctrl + Shift + R`, or close and reopen the installed PWA.
+7. Open GrowDailyO and sign in. If an old page is still cached, hard-refresh with `Ctrl + Shift + R`, or close and reopen the installed PWA.
 
 ## Cloudflare / database changes
 
 **No Worker deployment or D1 migration is required for this upgrade.** The existing API stores the app's account data as one JSON document. The new progress records are added to that document and are normalized when an older account signs in. Keep the current Worker, D1 database, and secrets as they are.
 
 ## How to use the new features
+
+### Bubble dashboard
+
+The home page opens with eight rounded bubble cards linking to the main areas of GrowDailyO. Piano and fitness cards show saved progress.
 
 ### Daily Inspiration
 
@@ -64,3 +70,8 @@ IDs must be unique. For Scripture, include the translation in the reference. For
 - The inspiration content is shipped in a static JavaScript file; personal favorites, history, and reflections are stored in your account data.
 - The static library is not added to the D1 account document, so adding more inspiration entries does not make your personal cloud backup grow by the same amount.
 - This upgrade preserves your existing login, recipes, routines, nutrition logs, Bible plan, weight history, theme, reminders, and settings.
+
+
+### Offline piano
+
+Open Piano Academy while online and click **Download all 88 sounds for offline use**. Wait for the progress message to confirm all notes have been saved on the device. Then test a note with the device disconnected. This only makes the piano audio available offline; login and private cloud synchronization still require a connection.

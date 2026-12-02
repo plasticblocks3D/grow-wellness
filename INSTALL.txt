@@ -1,20 +1,16 @@
-growdailyo.com connection fix
+GrowDailyO update installation
+===============================
 
-This update changes only three existing files:
-- index.html (a safe fallback for the Worker URL and a truthful service-connection error)
-- sw.js (cache version bump so browsers fetch the updated files)
-- cloudflare/wrangler.toml (allows growdailyo.com, www.growdailyo.com, and the former GitHub Pages origin)
+1. Back up your current website folder and export your GrowDailyO account data.
+2. Extract this package and copy the contents of grow-wellness/ into your
+   existing GitHub Pages publishing folder, replacing matching files.
+3. Keep the root CNAME file. It must contain only: growdailyo.com
+4. Keep config.js pointed at your existing Cloudflare Worker.
+5. Commit and push the changed files to GitHub.
+6. Open GrowDailyO and hard-refresh. Check login and existing trackers.
+7. Open Piano Academy while online and click "Download all 88 sounds for
+   offline use". Wait until it says all notes are saved on this device.
+8. Test one or two notes with the phone temporarily in Airplane Mode.
 
-INSTALL
-1. Back up your current project folder.
-2. Copy index.html and sw.js from this package into the ROOT of your existing grow-wellness repository, replacing those files.
-3. Copy cloudflare/wrangler.toml into your existing cloudflare folder, replacing that file. Do not replace cloudflare/src/index.js, migrations, config.js, or your other files.
-4. Commit and push the website changes to GitHub (index.html and sw.js).
-5. In PowerShell, open your project folder, then run:
-   cd cloudflare
-   npx wrangler deploy
-   cd ..
-6. Wait for GitHub Pages and Cloudflare Worker deployment to finish. Open https://growdailyo.com and press Ctrl+F5.
-
-No D1 migration is needed. No account, password, database, or saved wellness data is changed.
-The Worker URL remains https://grow-wellness-api.grow-wellness.workers.dev.
+The MP3s are bundled in sounds/piano/. No database migration is required.
+The existing private account login and cloud sync still need internet.

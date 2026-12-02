@@ -1,0 +1,618 @@
+[
+  {
+    "midi": 21,
+    "note": "A0",
+    "file": "A0.mp3",
+    "frequency_hz": 27.5,
+    "bytes": 81546
+  },
+  {
+    "midi": 22,
+    "note": "As0",
+    "file": "As0.mp3",
+    "frequency_hz": 29.135,
+    "bytes": 81546
+  },
+  {
+    "midi": 23,
+    "note": "B0",
+    "file": "B0.mp3",
+    "frequency_hz": 30.868,
+    "bytes": 81546
+  },
+  {
+    "midi": 24,
+    "note": "C1",
+    "file": "C1.mp3",
+    "frequency_hz": 32.703,
+    "bytes": 81546
+  },
+  {
+    "midi": 25,
+    "note": "Cs1",
+    "file": "Cs1.mp3",
+    "frequency_hz": 34.648,
+    "bytes": 81546
+  },
+  {
+    "midi": 26,
+    "note": "D1",
+    "file": "D1.mp3",
+    "frequency_hz": 36.708,
+    "bytes": 81546
+  },
+  {
+    "midi": 27,
+    "note": "Ds1",
+    "file": "Ds1.mp3",
+    "frequency_hz": 38.891,
+    "bytes": 81546
+  },
+  {
+    "midi": 28,
+    "note": "E1",
+    "file": "E1.mp3",
+    "frequency_hz": 41.203,
+    "bytes": 81546
+  },
+  {
+    "midi": 29,
+    "note": "F1",
+    "file": "F1.mp3",
+    "frequency_hz": 43.654,
+    "bytes": 81546
+  },
+  {
+    "midi": 30,
+    "note": "Fs1",
+    "file": "Fs1.mp3",
+    "frequency_hz": 46.249,
+    "bytes": 81546
+  },
+  {
+    "midi": 31,
+    "note": "G1",
+    "file": "G1.mp3",
+    "frequency_hz": 48.999,
+    "bytes": 81546
+  },
+  {
+    "midi": 32,
+    "note": "Gs1",
+    "file": "Gs1.mp3",
+    "frequency_hz": 51.913,
+    "bytes": 81546
+  },
+  {
+    "midi": 33,
+    "note": "A1",
+    "file": "A1.mp3",
+    "frequency_hz": 55.0,
+    "bytes": 81546
+  },
+  {
+    "midi": 34,
+    "note": "As1",
+    "file": "As1.mp3",
+    "frequency_hz": 58.27,
+    "bytes": 81546
+  },
+  {
+    "midi": 35,
+    "note": "B1",
+    "file": "B1.mp3",
+    "frequency_hz": 61.735,
+    "bytes": 81546
+  },
+  {
+    "midi": 36,
+    "note": "C2",
+    "file": "C2.mp3",
+    "frequency_hz": 65.406,
+    "bytes": 81546
+  },
+  {
+    "midi": 37,
+    "note": "Cs2",
+    "file": "Cs2.mp3",
+    "frequency_hz": 69.296,
+    "bytes": 81546
+  },
+  {
+    "midi": 38,
+    "note": "D2",
+    "file": "D2.mp3",
+    "frequency_hz": 73.416,
+    "bytes": 81546
+  },
+  {
+    "midi": 39,
+    "note": "Ds2",
+    "file": "Ds2.mp3",
+    "frequency_hz": 77.782,
+    "bytes": 81546
+  },
+  {
+    "midi": 40,
+    "note": "E2",
+    "file": "E2.mp3",
+    "frequency_hz": 82.407,
+    "bytes": 81546
+  },
+  {
+    "midi": 41,
+    "note": "F2",
+    "file": "F2.mp3",
+    "frequency_hz": 87.307,
+    "bytes": 81546
+  },
+  {
+    "midi": 42,
+    "note": "Fs2",
+    "file": "Fs2.mp3",
+    "frequency_hz": 92.499,
+    "bytes": 81546
+  },
+  {
+    "midi": 43,
+    "note": "G2",
+    "file": "G2.mp3",
+    "frequency_hz": 97.999,
+    "bytes": 81546
+  },
+  {
+    "midi": 44,
+    "note": "Gs2",
+    "file": "Gs2.mp3",
+    "frequency_hz": 103.826,
+    "bytes": 81546
+  },
+  {
+    "midi": 45,
+    "note": "A2",
+    "file": "A2.mp3",
+    "frequency_hz": 110.0,
+    "bytes": 81546
+  },
+  {
+    "midi": 46,
+    "note": "As2",
+    "file": "As2.mp3",
+    "frequency_hz": 116.541,
+    "bytes": 81546
+  },
+  {
+    "midi": 47,
+    "note": "B2",
+    "file": "B2.mp3",
+    "frequency_hz": 123.471,
+    "bytes": 81546
+  },
+  {
+    "midi": 48,
+    "note": "C3",
+    "file": "C3.mp3",
+    "frequency_hz": 130.813,
+    "bytes": 81546
+  },
+  {
+    "midi": 49,
+    "note": "Cs3",
+    "file": "Cs3.mp3",
+    "frequency_hz": 138.591,
+    "bytes": 81546
+  },
+  {
+    "midi": 50,
+    "note": "D3",
+    "file": "D3.mp3",
+    "frequency_hz": 146.832,
+    "bytes": 81546
+  },
+  {
+    "midi": 51,
+    "note": "Ds3",
+    "file": "Ds3.mp3",
+    "frequency_hz": 155.563,
+    "bytes": 81546
+  },
+  {
+    "midi": 52,
+    "note": "E3",
+    "file": "E3.mp3",
+    "frequency_hz": 164.814,
+    "bytes": 81546
+  },
+  {
+    "midi": 53,
+    "note": "F3",
+    "file": "F3.mp3",
+    "frequency_hz": 174.614,
+    "bytes": 81546
+  },
+  {
+    "midi": 54,
+    "note": "Fs3",
+    "file": "Fs3.mp3",
+    "frequency_hz": 184.997,
+    "bytes": 81546
+  },
+  {
+    "midi": 55,
+    "note": "G3",
+    "file": "G3.mp3",
+    "frequency_hz": 195.998,
+    "bytes": 81546
+  },
+  {
+    "midi": 56,
+    "note": "Gs3",
+    "file": "Gs3.mp3",
+    "frequency_hz": 207.652,
+    "bytes": 81546
+  },
+  {
+    "midi": 57,
+    "note": "A3",
+    "file": "A3.mp3",
+    "frequency_hz": 220.0,
+    "bytes": 81546
+  },
+  {
+    "midi": 58,
+    "note": "As3",
+    "file": "As3.mp3",
+    "frequency_hz": 233.082,
+    "bytes": 81546
+  },
+  {
+    "midi": 59,
+    "note": "B3",
+    "file": "B3.mp3",
+    "frequency_hz": 246.942,
+    "bytes": 81546
+  },
+  {
+    "midi": 60,
+    "note": "C4",
+    "file": "C4.mp3",
+    "frequency_hz": 261.626,
+    "bytes": 81546
+  },
+  {
+    "midi": 61,
+    "note": "Cs4",
+    "file": "Cs4.mp3",
+    "frequency_hz": 277.183,
+    "bytes": 81546
+  },
+  {
+    "midi": 62,
+    "note": "D4",
+    "file": "D4.mp3",
+    "frequency_hz": 293.665,
+    "bytes": 81546
+  },
+  {
+    "midi": 63,
+    "note": "Ds4",
+    "file": "Ds4.mp3",
+    "frequency_hz": 311.127,
+    "bytes": 81546
+  },
+  {
+    "midi": 64,
+    "note": "E4",
+    "file": "E4.mp3",
+    "frequency_hz": 329.628,
+    "bytes": 81546
+  },
+  {
+    "midi": 65,
+    "note": "F4",
+    "file": "F4.mp3",
+    "frequency_hz": 349.228,
+    "bytes": 81546
+  },
+  {
+    "midi": 66,
+    "note": "Fs4",
+    "file": "Fs4.mp3",
+    "frequency_hz": 369.994,
+    "bytes": 81546
+  },
+  {
+    "midi": 67,
+    "note": "G4",
+    "file": "G4.mp3",
+    "frequency_hz": 391.995,
+    "bytes": 81546
+  },
+  {
+    "midi": 68,
+    "note": "Gs4",
+    "file": "Gs4.mp3",
+    "frequency_hz": 415.305,
+    "bytes": 81546
+  },
+  {
+    "midi": 69,
+    "note": "A4",
+    "file": "A4.mp3",
+    "frequency_hz": 440.0,
+    "bytes": 81546
+  },
+  {
+    "midi": 70,
+    "note": "As4",
+    "file": "As4.mp3",
+    "frequency_hz": 466.164,
+    "bytes": 81546
+  },
+  {
+    "midi": 71,
+    "note": "B4",
+    "file": "B4.mp3",
+    "frequency_hz": 493.883,
+    "bytes": 81546
+  },
+  {
+    "midi": 72,
+    "note": "C5",
+    "file": "C5.mp3",
+    "frequency_hz": 523.251,
+    "bytes": 81546
+  },
+  {
+    "midi": 73,
+    "note": "Cs5",
+    "file": "Cs5.mp3",
+    "frequency_hz": 554.365,
+    "bytes": 81546
+  },
+  {
+    "midi": 74,
+    "note": "D5",
+    "file": "D5.mp3",
+    "frequency_hz": 587.33,
+    "bytes": 81546
+  },
+  {
+    "midi": 75,
+    "note": "Ds5",
+    "file": "Ds5.mp3",
+    "frequency_hz": 622.254,
+    "bytes": 81546
+  },
+  {
+    "midi": 76,
+    "note": "E5",
+    "file": "E5.mp3",
+    "frequency_hz": 659.255,
+    "bytes": 81546
+  },
+  {
+    "midi": 77,
+    "note": "F5",
+    "file": "F5.mp3",
+    "frequency_hz": 698.456,
+    "bytes": 81546
+  },
+  {
+    "midi": 78,
+    "note": "Fs5",
+    "file": "Fs5.mp3",
+    "frequency_hz": 739.989,
+    "bytes": 81546
+  },
+  {
+    "midi": 79,
+    "note": "G5",
+    "file": "G5.mp3",
+    "frequency_hz": 783.991,
+    "bytes": 81546
+  },
+  {
+    "midi": 80,
+    "note": "Gs5",
+    "file": "Gs5.mp3",
+    "frequency_hz": 830.609,
+    "bytes": 81546
+  },
+  {
+    "midi": 81,
+    "note": "A5",
+    "file": "A5.mp3",
+    "frequency_hz": 880.0,
+    "bytes": 81546
+  },
+  {
+    "midi": 82,
+    "note": "As5",
+    "file": "As5.mp3",
+    "frequency_hz": 932.328,
+    "bytes": 81546
+  },
+  {
+    "midi": 83,
+    "note": "B5",
+    "file": "B5.mp3",
+    "frequency_hz": 987.767,
+    "bytes": 81546
+  },
+  {
+    "midi": 84,
+    "note": "C6",
+    "file": "C6.mp3",
+    "frequency_hz": 1046.502,
+    "bytes": 81546
+  },
+  {
+    "midi": 85,
+    "note": "Cs6",
+    "file": "Cs6.mp3",
+    "frequency_hz": 1108.731,
+    "bytes": 81546
+  },
+  {
+    "midi": 86,
+    "note": "D6",
+    "file": "D6.mp3",
+    "frequency_hz": 1174.659,
+    "bytes": 81546
+  },
+  {
+    "midi": 87,
+    "note": "Ds6",
+    "file": "Ds6.mp3",
+    "frequency_hz": 1244.508,
+    "bytes": 81546
+  },
+  {
+    "midi": 88,
+    "note": "E6",
+    "file": "E6.mp3",
+    "frequency_hz": 1318.51,
+    "bytes": 81546
+  },
+  {
+    "midi": 89,
+    "note": "F6",
+    "file": "F6.mp3",
+    "frequency_hz": 1396.913,
+    "bytes": 81546
+  },
+  {
+    "midi": 90,
+    "note": "Fs6",
+    "file": "Fs6.mp3",
+    "frequency_hz": 1479.978,
+    "bytes": 81546
+  },
+  {
+    "midi": 91,
+    "note": "G6",
+    "file": "G6.mp3",
+    "frequency_hz": 1567.982,
+    "bytes": 81546
+  },
+  {
+    "midi": 92,
+    "note": "Gs6",
+    "file": "Gs6.mp3",
+    "frequency_hz": 1661.219,
+    "bytes": 81546
+  },
+  {
+    "midi": 93,
+    "note": "A6",
+    "file": "A6.mp3",
+    "frequency_hz": 1760.0,
+    "bytes": 81546
+  },
+  {
+    "midi": 94,
+    "note": "As6",
+    "file": "As6.mp3",
+    "frequency_hz": 1864.655,
+    "bytes": 81546
+  },
+  {
+    "midi": 95,
+    "note": "B6",
+    "file": "B6.mp3",
+    "frequency_hz": 1975.533,
+    "bytes": 81546
+  },
+  {
+    "midi": 96,
+    "note": "C7",
+    "file": "C7.mp3",
+    "frequency_hz": 2093.005,
+    "bytes": 81546
+  },
+  {
+    "midi": 97,
+    "note": "Cs7",
+    "file": "Cs7.mp3",
+    "frequency_hz": 2217.461,
+    "bytes": 81546
+  },
+  {
+    "midi": 98,
+    "note": "D7",
+    "file": "D7.mp3",
+    "frequency_hz": 2349.318,
+    "bytes": 81546
+  },
+  {
+    "midi": 99,
+    "note": "Ds7",
+    "file": "Ds7.mp3",
+    "frequency_hz": 2489.016,
+    "bytes": 81546
+  },
+  {
+    "midi": 100,
+    "note": "E7",
+    "file": "E7.mp3",
+    "frequency_hz": 2637.02,
+    "bytes": 81546
+  },
+  {
+    "midi": 101,
+    "note": "F7",
+    "file": "F7.mp3",
+    "frequency_hz": 2793.826,
+    "bytes": 81546
+  },
+  {
+    "midi": 102,
+    "note": "Fs7",
+    "file": "Fs7.mp3",
+    "frequency_hz": 2959.955,
+    "bytes": 81546
+  },
+  {
+    "midi": 103,
+    "note": "G7",
+    "file": "G7.mp3",
+    "frequency_hz": 3135.963,
+    "bytes": 81546
+  },
+  {
+    "midi": 104,
+    "note": "Gs7",
+    "file": "Gs7.mp3",
+    "frequency_hz": 3322.438,
+    "bytes": 81546
+  },
+  {
+    "midi": 105,
+    "note": "A7",
+    "file": "A7.mp3",
+    "frequency_hz": 3520.0,
+    "bytes": 81546
+  },
+  {
+    "midi": 106,
+    "note": "As7",
+    "file": "As7.mp3",
+    "frequency_hz": 3729.31,
+    "bytes": 81546
+  },
+  {
+    "midi": 107,
+    "note": "B7",
+    "file": "B7.mp3",
+    "frequency_hz": 3951.066,
+    "bytes": 81546
+  },
+  {
+    "midi": 108,
+    "note": "C8",
+    "file": "C8.mp3",
+    "frequency_hz": 4186.009,
+    "bytes": 81546
+  }
+]

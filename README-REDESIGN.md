@@ -12,7 +12,7 @@ This package is based on the working grow. project and keeps the existing Cloudf
 
 ## Files changed
 - `index.html` — full replacement. Existing app content and JavaScript are retained, with responsive layout and mobile navigation refinements.
-- `sw.js` — cache version advanced to `grow-wellness-v8`, and HTML is network-first so a pushed fix is not hidden by an old cached page.
+- `sw.js` — cache version advanced to `growdailyo-v20`, and HTML is network-first so a pushed fix is not hidden by an old cached page.
 
 ## Apply in VS Code
 1. Make a backup of your current project folder.

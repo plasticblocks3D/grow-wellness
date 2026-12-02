@@ -1,4 +1,4 @@
-# GrowDaily — Personal Growth Dashboard
+# GrowDailyO — Personal Growth Dashboard
 
 This is a GitHub Pages frontend with a private, single-owner Cloudflare D1 backend. It includes daily routines, skincare and haircare checklists, a repeatable KJV Bible reading plan, Daily Inspiration, a sequential Piano Academy with a 100-hour practice goal, an equipment-based Fitness Academy, reminders, meal and water logging, recipes, weight history, and workout tracking.
 
@@ -52,7 +52,7 @@ Serve the static website over HTTPS or localhost. Browser cryptography and notif
 
 The Bible tracker follows all 1,189 chapters of the 66-book KJV in canonical order. It groups the chapters into 450 reading sessions (usually 2–3 chapters each), intended to allow about 15–30 minutes for reading and reflection. Sessions advance when marked complete, so missed days do not skip passages. After Revelation, the next session automatically returns to Genesis. Completion history and reflections are retained by date.
 
-## GrowDaily expansion
+## GrowDailyO expansion
 
 The current upgrade adds three modules without changing the Worker API or D1 schema:
 
@@ -61,3 +61,19 @@ The current upgrade adds three modules without changing the Worker API or D1 sch
 - **Fitness Academy:** three nonconsecutive dumbbell/bodyweight workouts, optional weight and rep logs, saved exercise completion, and workout history. An unfinished workout remains available until completed or explicitly replaced.
 
 The new personal progress fields are included in the existing JSON data document, so no D1 migration is required. Keep regular JSON backups.
+
+
+## Bubble dashboard and offline piano
+
+The home page opens with eight rounded navigation bubbles for Daily Inspiration,
+Piano Academy, Fitness Academy, Daily Routines, Bible Reading, Food & Nutrition,
+Recipes, and Growth & Progress. Piano and fitness cards display live progress.
+
+Piano Academy includes a local MP3 sample for each of the 88 piano keys in
+`sounds/piano/`. The sound bank is bundled with the site. Open Piano Academy and
+choose **Download all 88 sounds for offline use** to cache the full bank on that
+device. The service worker then serves these local note files from cache while
+offline. The account login and Cloudflare sync still need an internet connection.
+
+See `PIANO-AUDIO-AND-DOMAIN.md` and `sounds/piano/NOTICE.txt` for offline setup,
+audio attribution, and licensing details.

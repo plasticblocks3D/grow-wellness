@@ -1,0 +1,25 @@
+GrowDailyO Offline Piano MP3 Bank
+=================================
+
+This folder contains 88 local MP3 files, one for each key from A0 through C8.
+The files are rendered samples of the Acoustic Grand Piano (General MIDI bank 0,
+preset 0) from the TimGM6mb SoundFont using FluidSynth. They are local assets;
+the piano player does not request audio from a third-party server.
+
+SoundFont attribution:
+- TimGM6mb.sf2: Tim Brechbill (2004), with later work by David Bolton (2010)
+- Source package: timgm6mb-soundfont
+- SoundFont license: GNU General Public License, version 2 (GPL-2.0)
+- The original SoundFont and a copy of its GPL-2.0 license are included in
+  ./source/ in the website package (and in the source/ folder of the separate
+  MP3 download pack) for provenance and source availability.
+
+The MP3 files are rendered at 44.1 kHz, stereo, 160 kbps, one rendered pitch
+per key, at a single medium-firm velocity. They are not the multi-velocity
+Salamander Grand Piano recordings previously discussed. They are a compact,
+sample-based General MIDI acoustic-grand timbre intended as the first local,
+offline-capable piano bank for GrowDailyO.
+
+When reusing or redistributing this sound bank, retain this notice and the
+SoundFont license/source files. The GrowDailyO website code has its own
+separate licensing and is not relicensed by this notice.

@@ -1,13 +1,36 @@
-# GrowDailyO piano audio and custom domain update
+# GrowDailyO dashboard, offline piano, and domain update
 
-## Piano audio
-The piano note explorer now uses real recorded samples from the Salamander Grand Piano (Yamaha C5), recorded by Alexander Holm and distributed under Creative Commons Attribution 3.0 (CC BY 3.0). The browser loads the sample nearest to the requested pitch, then preloads the remaining sample positions in the background and pitch-shifts them to cover the note range. This is a multisampled instrument rather than one separate recording for every key.
+## Dashboard bubbles
+The home page now opens with eight rounded navigation cards: Daily Inspiration,
+Piano Academy, Fitness Academy, Daily Routines, Bible Reading, Food & Nutrition,
+Recipes, and Growth & Progress. Piano and fitness bubbles show live progress.
+The existing sections and account data remain in place.
 
-Samples are streamed from the Tone.js public audio collection at `https://tonejs.github.io/audio/salamander/`. They are not bundled as local MP3 files in this package, so an internet connection is needed for the first load. The browser may retain fetched samples in its HTTP cache, but this is not guaranteed as permanent offline storage. The attribution is also displayed below the piano keyboard.
+## Offline piano MP3s
+The site now includes 88 local MP3 files in `sounds/piano/`, one per piano key
+from A0 through C8. The piano player loads these local assets rather than
+streaming audio from Tone.js or another external server.
 
-On iPhone, tap a piano key once to unlock audio. Keep the page open while the sample bank preloads. If audio does not start, check Silent Mode / media volume and try another tap after the loading message changes.
+Open Piano Academy and choose **Download all 88 sounds for offline use** while
+online. The progress bar confirms when the complete 7 MB bank is cached on that
+device. The service worker then serves those MP3s from its cache offline.
+
+Important: this makes the piano audio available offline on a device once the
+sound bank has been cached. The existing private account login and Cloudflare
+synchronization still require an internet connection; this change does not
+convert the entire account system into a fully offline-first database.
+
+### Audio attribution and technical note
+The packaged MP3s are rendered from the Acoustic Grand Piano preset (General
+MIDI bank 0, preset 0) in the TimGM6mb SoundFont using FluidSynth. They are
+single-velocity samples, one rendered MP3 per key. They are sample-based piano
+audio, not oscillator-generated beeps. They are not the multi-velocity
+Salamander Grand Piano recordings mentioned in the previous streaming-only
+version. See `sounds/piano/NOTICE.txt` and `sounds/piano/source/` for the
+SoundFont attribution and GPL-2.0 license/source.
 
 ## GitHub Pages custom domain
-The package includes a root-level file named `CNAME` containing only `growdailyo.com`. Keep this file in the root of the GitHub Pages publishing branch whenever you replace website files. If it disappears during a copy, generated build, or force-push, GitHub Pages can lose the branch-based custom-domain association.
-
-Also verify **Repository → Settings → Pages → Custom domain** still says `growdailyo.com`. A `CNAME` file does not itself configure the domain when publishing through a custom GitHub Actions workflow; in that case the domain must remain set in Pages settings.
+Keep the root `CNAME` file containing only `growdailyo.com`. Also verify
+Repository → Settings → Pages → Custom domain still says `growdailyo.com`.
+For a custom GitHub Actions publishing workflow, Pages settings must retain the
+domain too; a branch-level CNAME file alone may not configure the workflow.

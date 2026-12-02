@@ -1,7 +1,7 @@
 {
-  "name": "grow. Personal Wellness",
-  "short_name": "grow.",
-  "description": "Daily routines, KJV Bible reading, nutrition and personal progress tracker.",
+  "name": "GrowDailyO — Personal Growth",
+  "short_name": "GrowDailyO",
+  "description": "A personal space for faith, learning, fitness, creativity, and everyday growth.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

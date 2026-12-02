@@ -1,6 +1,6 @@
-# grow. — Personal Wellness Dashboard
+# GrowDaily — Personal Growth Dashboard
 
-This is a GitHub Pages frontend with a private, single-owner Cloudflare D1 backend. It includes daily routines, skincare and haircare checklists, shower/hygiene habits, a repeatable KJV Bible reading plan paced for 15–30 minutes per session, reminders, meal and water logging, recipes, weight history, and home workout tracking.
+This is a GitHub Pages frontend with a private, single-owner Cloudflare D1 backend. It includes daily routines, skincare and haircare checklists, a repeatable KJV Bible reading plan, Daily Inspiration, a sequential Piano Academy with a 100-hour practice goal, an equipment-based Fitness Academy, reminders, meal and water logging, recipes, weight history, and workout tracking.
 
 ## Important architecture details
 
@@ -27,6 +27,7 @@ Upload these files and folders to the repository root:
 - `config.js`
 - `manifest.webmanifest`
 - `sw.js`
+- `inspiration-data.js` (Daily Inspiration collection; publish this file alongside `index.html`)
 - `icon.svg`
 - `icon-192.png`
 - `icon-512.png`
@@ -50,3 +51,13 @@ Serve the static website over HTTPS or localhost. Browser cryptography and notif
 ## KJV reading plan
 
 The Bible tracker follows all 1,189 chapters of the 66-book KJV in canonical order. It groups the chapters into 450 reading sessions (usually 2–3 chapters each), intended to allow about 15–30 minutes for reading and reflection. Sessions advance when marked complete, so missed days do not skip passages. After Revelation, the next session automatically returns to Genesis. Completion history and reflections are retained by date.
+
+## GrowDaily expansion
+
+The current upgrade adds three modules without changing the Worker API or D1 schema:
+
+- **Daily Inspiration:** a 100-entry starter library with Scripture, original reflections, discoveries, and daily challenges. A saved queue rotates without repeating an entry until the current library cycle is exhausted. Favorites, viewed history, and personal reflections are part of the synced account data. Add more entries to `inspiration-data.js` using the same object format to expand the collection.
+- **Piano Academy:** a 16-lesson sequential beginner course, clickable note previews, a practice timer, manual practice logging, a daily practice check-off, session history, and a 100-hour goal. A lesson only advances after all of its tasks are checked.
+- **Fitness Academy:** three nonconsecutive dumbbell/bodyweight workouts, optional weight and rep logs, saved exercise completion, and workout history. An unfinished workout remains available until completed or explicitly replaced.
+
+The new personal progress fields are included in the existing JSON data document, so no D1 migration is required. Keep regular JSON backups.
